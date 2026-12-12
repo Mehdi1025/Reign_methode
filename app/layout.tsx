@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s | The Reign Method",
   },
   description:
-    "La formation qui connecte mindset d'exception, business digital et investissement immobilier à Dubaï. 5 modules vidéo, bonus exclusifs, communauté privée — 297€, accès à vie.",
+    "The Reign Method d'Imène Reign : mindset, business et Dubaï. La mini-formation « Lance ton business avec l'IA » et la méthode complète en 5 modules.",
   keywords: [
     "Imène Reign",
     "The Reign Method",
@@ -21,7 +21,6 @@ export const metadata: Metadata = {
     "investissement immobilier Dubaï",
     "business digital",
     "mindset entrepreneuriat",
-    "liberté financière",
     "formation femmes",
   ],
   authors: [{ name: "Imène Reign" }],
@@ -48,12 +47,12 @@ export const metadata: Metadata = {
     title:
       "The Reign Method | Formation Imène Reign — Mindset, Business & Immobilier Dubaï",
     description:
-      "Mindset d'exception, business digital et immobilier à Dubaï. 5 modules, communauté privée, guide PDF, live mensuel — accès à vie pour 297€.",
+      "Mindset, business et Dubaï. Commence par la mini-formation : cahier d'exercices, prompts IA et plan d'action 7 jours.",
     images: [
       {
-        url: "/assets/images/image-fb198ca3.jpg",
-        width: 1200,
-        height: 630,
+        url: "/img/imene-portrait-fond-noir.jpg",
+        width: 1336,
+        height: 2000,
         alt: "Imène Reign présente The Reign Method — formation business et immobilier à Dubaï",
       },
     ],
@@ -62,12 +61,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "The Reign Method | Formation Imène Reign",
     description:
-      "La formation qui connecte mindset, business digital et immobilier à Dubaï. 5 modules, bonus exclusifs — 297€, accès à vie.",
-    images: ["/assets/images/image-fb198ca3.jpg"],
+      "Mindset, business et Dubaï. Commence par la mini-formation : cahier d'exercices, prompts IA et plan d'action 7 jours.",
+    images: ["/img/imene-portrait-fond-noir.jpg"],
   },
   icons: {
-    icon: "/assets/images/image-2ea65ec3.png",
-    apple: "/assets/images/image-2ea65ec3.png",
+    icon: "/icon.png",
+    apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
 };

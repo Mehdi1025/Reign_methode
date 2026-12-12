@@ -1,22 +1,13 @@
 {
-  "name": "The Reign Method — Imène Reign",
+  "name": "The Reign Method · Imène Reign",
   "short_name": "The Reign Method",
-  "description": "Formation mindset, business digital et investissement immobilier à Dubaï. 5 modules, accès à vie.",
+  "description": "Mindset, business et Dubaï : la mini-formation « Lance ton business avec l'IA » et la méthode complète en 5 modules.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#F6F0E6",
   "theme_color": "#260029",
   "lang": "fr",
   "icons": [
-    {
-      "src": "/assets/images/image-2ea65ec3.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/assets/images/image-1b8d14bc.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

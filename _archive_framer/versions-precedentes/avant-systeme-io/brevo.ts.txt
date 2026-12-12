@@ -1,0 +1,148 @@
+/* =====================================================================
+   The Reign Method — connexion à Brevo (côté serveur uniquement)
+   La clé est lue dans la variable d'environnement BREVO_API_KEY :
+   elle n'est jamais envoyée au navigateur ni écrite dans le code.
+   Même compte Brevo et mêmes attributs que reign-invest.com.
+   ===================================================================== */
+
+const BASE = () => (process.env.BREVO_API_URL || 'https://api.brevo.com/v3').replace(/\/$/, '');
+const DOSSIER = 'Site the-reign-method';
+const LISTE = () => (process.env.BREVO_LISTE_NOM || 'Reign Method · Liste d\'attente').trim();
+export const PROFIL = 'REIGN';
+
+export interface Inscription {
+  prenom: string; email: string; whatsapp: string; consentement: string; prevente: string;
+  page: string; referrer: string;
+  utm_source: string; utm_medium: string; utm_campaign: string; utm_content: string; utm_term: string;
+  hp: string; duree_s: number;
+}
+
+// Attributs créés automatiquement dans Brevo s'ils n'existent pas (ceux de reign-invest.com sont réutilisés)
+const ATTRIBUTS: [string, 'text' | 'date'][] = [
+  ['PRENOM', 'text'], ['TEL_WHATSAPP', 'text'], ['PROFIL', 'text'], ['TAGS', 'text'], ['DATE_DEMANDE', 'date'],
+  ['UTM_SOURCE', 'text'], ['UTM_MEDIUM', 'text'], ['UTM_CAMPAIGN', 'text'], ['UTM_CONTENT', 'text'], ['UTM_TERM', 'text'],
+  ['PAGE_ORIGINE', 'text'], ['PROVENANCE', 'text'], ['CONSENTEMENT', 'text'],
+];
+
+export class ErreurBrevo extends Error {
+  constructor(public statut: number, public etape: string, public detail: string) {
+    super('Brevo ' + etape + ' : ' + statut + ' ' + detail.slice(0, 300));
+  }
+}
+
+async function api<T = unknown>(etape: string, methode: string, chemin: string, corps?: unknown): Promise<T> {
+  const r = await fetch(BASE() + chemin, {
+    method: methode,
+    headers: { 'api-key': process.env.BREVO_API_KEY || '', accept: 'application/json', ...(corps ? { 'content-type': 'application/json' } : {}) },
+    body: corps ? JSON.stringify(corps) : undefined,
+    signal: AbortSignal.timeout(9000),
+    cache: 'no-store',
+  });
+  const texte = await r.text();
+  if (!r.ok) throw new ErreurBrevo(r.status, etape, texte);
+  try { return (texte ? JSON.parse(texte) : {}) as T; } catch { return {} as T; }
+}
+
+// ---------------------------------------------------------------------
+// Préparation (une fois par démarrage du serveur) : attributs, dossier, liste
+// ---------------------------------------------------------------------
+type Preparation = { attributs: Set<string>; liste: number };
+let enCours: Promise<Preparation> | null = null;
+
+export function preparer(): Promise<Preparation> {
+  if (!enCours) enCours = faireLaPreparation().catch((e) => { enCours = null; throw e; });
+  return enCours;
+}
+
+async function faireLaPreparation(): Promise<Preparation> {
+  const a = await api<{ attributes?: { name: string }[] }>('lecture des attributs', 'GET', '/contacts/attributes');
+  const existants = new Set((a.attributes || []).map((x) => x.name.toUpperCase()));
+  for (const [nom, type] of ATTRIBUTS) {
+    if (existants.has(nom)) continue;
+    try {
+      await api('création de l\'attribut ' + nom, 'POST', '/contacts/attributes/normal/' + nom, { type });
+      existants.add(nom);
+    } catch (e) { console.error('[lead]', (e as Error).message); }
+  }
+
+  const nomListe = LISTE();
+  let liste: number | undefined;
+  for (let offset = 0; offset < 1000 && liste === undefined; offset += 50) {
+    const d = await api<{ lists?: { id: number; name: string }[] }>('lecture des listes', 'GET', '/contacts/lists?limit=50&offset=' + offset);
+    liste = (d.lists || []).find((l) => l.name === nomListe)?.id;
+    if (!d.lists || d.lists.length < 50) break;
+  }
+  if (liste === undefined) {
+    let dossier: number | undefined;
+    for (let offset = 0; offset < 500 && dossier === undefined; offset += 50) {
+      const d = await api<{ folders?: { id: number; name: string }[] }>('lecture des dossiers', 'GET', '/contacts/folders?limit=50&offset=' + offset);
+      dossier = (d.folders || []).find((f) => f.name === DOSSIER)?.id;
+      if (!d.folders || d.folders.length < 50) break;
+    }
+    if (dossier === undefined) dossier = (await api<{ id: number }>('création du dossier', 'POST', '/contacts/folders', { name: DOSSIER })).id;
+    liste = (await api<{ id: number }>('création de la liste', 'POST', '/contacts/lists', { name: nomListe, folderId: dossier })).id;
+  }
+  return { attributs: existants, liste };
+}
+
+// ---------------------------------------------------------------------
+// Contact : ajouté à la liste d'attente avec le profil « REIGN ».
+// Si la personne est déjà dans Brevo avec un autre profil (ex. un prospect VIP
+// de reign-invest.com), son profil est conservé et « REIGN » est ajouté à ses TAGS.
+// ---------------------------------------------------------------------
+export async function enregistrer(d: Inscription, prep: Preparation): Promise<{ id: number | null; dejaConnu: boolean }> {
+  let existant: { id?: number; attributes?: Record<string, unknown> } | null = null;
+  try {
+    existant = await api('lecture du contact', 'GET', '/contacts/' + encodeURIComponent(d.email));
+  } catch (e) {
+    if (!(e instanceof ErreurBrevo) || e.statut !== 404) throw e;
+  }
+  const ancienProfil = String(existant?.attributes?.PROFIL || '').trim();
+  const anciensTags = String(existant?.attributes?.TAGS || '').trim();
+  const garderProfil = ancienProfil !== '' && ancienProfil !== PROFIL;
+  const tags = anciensTags.split(' · ').includes(PROFIL) ? anciensTags : [anciensTags, PROFIL].filter(Boolean).join(' · ');
+
+  const valeurs: Record<string, string> = {
+    PRENOM: d.prenom, FIRSTNAME: d.prenom, TEL_WHATSAPP: d.whatsapp,
+    PROFIL: garderProfil ? '' : PROFIL, TAGS: tags,
+    DATE_DEMANDE: new Date().toISOString().slice(0, 10),
+    UTM_SOURCE: d.utm_source, UTM_MEDIUM: d.utm_medium, UTM_CAMPAIGN: d.utm_campaign, UTM_CONTENT: d.utm_content, UTM_TERM: d.utm_term,
+    PAGE_ORIGINE: 'the-reign-method.com' + (d.page || '/'), PROVENANCE: d.referrer, CONSENTEMENT: d.consentement,
+  };
+  // Un contact déjà connu garde sa première provenance
+  if (existant) ['UTM_SOURCE', 'UTM_MEDIUM', 'UTM_CAMPAIGN', 'UTM_CONTENT', 'UTM_TERM', 'PROVENANCE', 'PAGE_ORIGINE', 'DATE_DEMANDE'].forEach((k) => { delete valeurs[k]; });
+  const attributes: Record<string, string> = {};
+  Object.entries(valeurs).forEach(([k, v]) => { if (prep.attributs.has(k) && v !== '') attributes[k] = v; });
+
+  try {
+    await api('enregistrement du contact', 'POST', '/contacts', { email: d.email, attributes, listIds: [prep.liste], updateEnabled: true });
+  } catch (e) {
+    if (!(e instanceof ErreurBrevo) || e.statut !== 400) throw e;
+    // Un attribut refusé (ex. format) ne doit pas faire perdre l'inscription : nouvel essai avec le strict minimum
+    console.error('[lead]', e.message, '→ nouvel essai sans attributs');
+    await api('enregistrement du contact (minimum)', 'POST', '/contacts', { email: d.email, listIds: [prep.liste], updateEnabled: true });
+  }
+  return { id: existant?.id ?? null, dejaConnu: Boolean(existant) };
+}
+
+export async function envoyerAlerte(a: string, d: Inscription, dejaConnu: boolean): Promise<void> {
+  const expediteur = process.env.BREVO_EXPEDITEUR_EMAIL;
+  if (!expediteur) throw new Error('BREVO_EXPEDITEUR_EMAIL manquant');
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
+  const lignes: [string, string][] = ([
+    ['Prénom', d.prenom], ['E-mail', d.email], ['WhatsApp', d.whatsapp || '—'], ['Pendant la prévente', d.prevente],
+    ['Déjà dans Brevo', dejaConnu ? 'oui (profil d\'origine conservé, REIGN ajouté aux tags)' : 'non'],
+    ['Source', [d.utm_source, d.utm_medium, d.utm_campaign].filter(Boolean).join(' / ') || d.referrer || 'directe'],
+  ] as [string, string][]);
+  const html = '<div style="font-family:Arial,sans-serif;color:#1f0d22"><p style="font-size:16px">Nouvelle inscription sur la liste d\'attente <b>The Reign Method</b>.</p><table cellpadding="6" style="border-collapse:collapse;font-size:14px">'
+    + lignes.map(([k, v]) => '<tr><td style="color:#8A6A2E">' + esc(k) + '</td><td>' + esc(v) + '</td></tr>').join('') + '</table></div>';
+  await api('envoi de l\'alerte', 'POST', '/smtp/email', {
+    sender: { email: expediteur, name: process.env.BREVO_EXPEDITEUR_NOM || 'Imène Reign · M&B by Reign' },
+    to: [{ email: a }],
+    replyTo: { email: d.email },
+    subject: 'Liste d\'attente The Reign Method · ' + d.prenom,
+    htmlContent: html,
+    textContent: lignes.map(([k, v]) => k + ' : ' + v).join('\n'),
+    tags: ['alerte', 'reign-method'],
+  });
+}

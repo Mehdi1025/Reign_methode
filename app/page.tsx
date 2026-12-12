@@ -1,5 +1,5 @@
 // Fallback route — en pratique "/" sert public/index.html via rewrite (next.config + vercel.json).
-// Évite le conflit React #405 entre Next.js et l'hydratation Framer.
+// (Ancien commentaire Framer : la page est désormais un fichier HTML statique écrit à la main.)
 export default function Home() {
   return null;
 }

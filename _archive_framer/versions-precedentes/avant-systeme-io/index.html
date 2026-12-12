@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- =====================================================================
+     CONFIGURATION — À REMPLIR PAR IMÈNE (rien d'autre à toucher dans la page)
+     =====================================================================
+     • PREVENTE_ACTIVE : true = badge « Prévente », prix barré 37 € → 27 €.
+                         false = prix normal 37 €, sans badge.
+     • PREVENTE_FIN    : facultatif. Date et heure de fin de la prévente
+                         (ex. "2026-12-10T23:59:00+04:00"). Une fois passée, la page
+                         repasse toute seule au prix normal. "" = pas de fin automatique.
+     • URL_PAIEMENT_… : colle ici tes liens de paiement (Stripe, PayPal…), entre les guillemets.
+                         Tant qu'un lien est vide, son bouton envoie vers la liste d'attente.
+     • BONUS_COMMUNAUTE / BONUS_LIVE_MENSUEL : À CONFIRMER. Mets true seulement si tu peux
+                         tenir ce bonus. false = le bonus n'apparaît pas sur la page.
+
+     ANCIEN PRIX 297 € (ne plus utiliser — à désactiver toi-même dans Stripe et PayPal) :
+       Stripe, paiement unique 297 € : https://buy.stripe.com/dRmbJ30J67Zx2jNec404800
+       PayPal, paiement en 4× 297 €  : https://www.paypal.com/ncp/payment/AXYFDY4S6UD3S
+     ===================================================================== -->
+<script>
+window.REIGN_CONFIG = {
+  PREVENTE_ACTIVE: true,
+  PREVENTE_FIN: "",
+
+  PRIX_MINI: 37,
+  PRIX_MINI_PREVENTE: 27,
+  PRIX_COMPLETE: 197,
+
+  URL_PAIEMENT_MINI_PREVENTE: "",   // mini-formation à 27 € (prévente)
+  URL_PAIEMENT_MINI: "",            // mini-formation à 37 € (prix normal)
+  URL_PAIEMENT_COMPLETE: "",        // The Reign Method complète, 197 € en une fois
+  URL_PAIEMENT_COMPLETE_4X: "",     // The Reign Method complète, 197 € en 4 fois
+
+  BONUS_COMMUNAUTE: false,          // À CONFIRMER : « Communauté privée »
+  BONUS_LIVE_MENSUEL: false         // À CONFIRMER : « Live mensuel collectif »
+};
+</script>
+
+<title>The Reign Method · Mini-formation « Lance ton business avec l'IA » | Imène Reign</title>
+<meta name="description" content="The Reign Method d'Imène Reign : mindset, business et Dubaï. Commence par la mini-formation « Lance ton business avec l'IA » (cahier d'exercices, prompts IA, plan d'action 7 jours), puis passe à la méthode complète en 5 modules.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Imène Reign · M&amp;B by Reign">
+<meta name="theme-color" content="#260029">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://www.the-reign-method.com/">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon.png">
+<link rel="shortcut icon" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="The Reign Method · Imène Reign">
+<meta property="og:url" content="https://www.the-reign-method.com/">
+<meta property="og:title" content="The Reign Method · Lance ton business avec l'IA">
+<meta property="og:description" content="Mindset, business et Dubaï. Commence par la mini-formation : cahier d'exercices, prompts IA et plan d'action 7 jours.">
+<meta property="og:image" content="https://www.the-reign-method.com/img/imene-portrait-fond-noir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=DM+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/commun/reign.css">
+<link rel="stylesheet" href="/commun/methode.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/logo-blanc.png" alt="M&amp;B by Reign"><span>The Reign Method<br>by Imène Reign</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="lnk" href="#methode"><span class="l">La méthode complète</span><span class="s">Méthode</span></a>
+      <a class="lnk" href="#faq">FAQ</a>
+      <a class="btn btn-gold" href="#mini-formation">La mini-formation</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-media">
+    <img src="/img/imene-portrait-fond-noir.jpg" alt="Portrait d'Imène Reign, créatrice de The Reign Method" fetchpriority="high">
+    <div class="sig"><b>Imène Reign</b><span>Fondatrice · M&amp;B by Reign FZCO</span></div>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow">Imène Reign présente</p>
+    <h1>The Reign Method <em>Mindset, business &amp; Dubaï.</em></h1>
+    <p class="promise">La méthode pour construire ton business étape par étape, avec l'IA comme alliée, et comprendre Dubaï sans te faire vendre du rêve. Pour les femmes qui construisent, en silence ou non.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#mini-formation">Découvrir la mini-formation <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-line" href="#methode">La méthode complète</a>
+    </div>
+    <ul class="hero-meta">
+      <li><b>7 jours</b>pour passer à l'action avec la mini-formation</li>
+      <li><b>5</b>modules, un seul système cohérent</li>
+      <li><b>100 %</b>en ligne, à ton rythme</li>
+    </ul>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<section class="quote-band paper">
+  <div class="wrap center" data-reveal>
+    <p class="q">« Les investisseurs intelligents n'attendent pas le bon moment. Ils <em>construisent</em> pendant que les autres attendent. »</p>
+    <p class="by">Imène Reign · Dubaï</p>
+  </div>
+</section>
+
+<!-- ============ MINI-FORMATION (mise en avant) ============ -->
+<!-- Titre provisoire : « Lance ton business avec l'IA » -->
+<section class="band dark mini" id="mini-formation">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div>
+        <p class="eyebrow">Nouveau · La mini-formation</p>
+        <h2>Lance ton business <em>avec l'IA.</em></h2>
+      </div>
+      <p class="lead">La porte d'entrée de The Reign Method. L'essentiel des modules, rendu concret, avec l'IA pour avancer plus vite sur ce qui te prend du temps : écrire ton offre, préparer tes contenus, organiser ta semaine.</p>
+    </div>
+
+    <div class="mini-grid">
+      <ol class="inside" data-reveal>
+        <li><span class="n">01</span><h3>L'essentiel des modules</h3><p>Mindset, positionnement, offre, visibilité : les fondations de la méthode, condensées et sans détour.</p></li>
+        <li><span class="n">02</span><h3>Le cahier d'exercices</h3><p>Pour poser ton idée, ta cible et ton offre noir sur blanc, au lieu de les garder dans ta tête.</p></li>
+        <li><span class="n">03</span><h3>Le pack de prompts IA</h3><p>Des prompts prêts à copier pour t'aider à rédiger ton offre, tes publications et ton plan.</p></li>
+        <li><span class="n">04</span><h3>Le plan d'action 7 jours</h3><p>Une action par jour pour passer de l'idée à une première version de ton offre.</p></li>
+      </ol>
+
+      <article class="offer" data-reveal data-reveal-d="1" aria-labelledby="offre-mini">
+        <span class="badge" data-si-prevente>Prévente</span>
+        <figure><img src="/img/imene-au-cafe-poster.jpg" alt="Imène Reign travaille sur son ordinateur dans un café" loading="lazy"></figure>
+        <div class="body">
+          <p class="kicker">Mini-formation</p>
+          <h3 id="offre-mini">Lance ton business avec l'IA</h3>
+          <p class="price"><s data-si-prevente data-prix="mini-normal">37&nbsp;€</s><b data-prix="mini">27&nbsp;€</b></p>
+          <p class="price-note" data-si-prevente>Prix de prévente réservé à la liste d'attente, pour une durée limitée.</p>
+          <p class="price-note" data-si-pas-prevente hidden>Paiement unique.</p>
+          <ul class="checks">
+            <li>L'essentiel des 5 modules</li>
+            <li>Cahier d'exercices</li>
+            <li>Pack de prompts IA</li>
+            <li>Plan d'action sur 7 jours</li>
+          </ul>
+          <a class="btn btn-plum" data-paiement="mini" href="#liste-attente"><span data-si-prevente>Je réserve ma place à <span data-prix="mini">27&nbsp;€</span></span><span data-si-pas-prevente hidden>J'accède à la mini-formation</span> <span class="arr" aria-hidden="true">→</span></a>
+          <p class="fine">Paiement unique · 100 % en ligne<br><a href="#liste-attente">Pas encore prête ? Rejoins la liste d'attente</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POUR TOI SI / PAS POUR TOI SI ============ -->
+<section class="band paper" id="pour-toi">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div>
+        <p class="eyebrow">Avant de commencer</p>
+        <h2>Tu te reconnais <em>dans ce portrait ?</em></h2>
+      </div>
+      <p class="lead">On transforme une ambition floue en stratégie structurée, avec des étapes précises et un plan d'action concret. À condition que ce soit le bon moment pour toi.</p>
+    </div>
+    <div class="honest fit" data-reveal>
+      <div class="col yes">
+        <h3>C'est pour toi si…</h3>
+        <ul>
+          <li>Tu veux construire un business solide, étape par étape, et pas seulement de la visibilité</li>
+          <li>Tu regardes Dubaï depuis trop longtemps sans passer à l'action</li>
+          <li>Tu travailles dur, mais tu confonds parfois agitation et progression</li>
+          <li>Tu veux comprendre le marché immobilier de Dubaï sans te faire vendre du rêve</li>
+          <li>Tu es prête à investir en toi autant que dans tes projets</li>
+          <li>Tu veux une méthode cohérente, pas des conseils éparpillés</li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h3>Ce n'est pas pour toi si…</h3>
+        <ul>
+          <li>Tu cherches une recette miracle pour t'enrichir sans effort</li>
+          <li>Tu n'es pas prête à remettre en question tes croyances sur l'argent</li>
+          <li>Tu veux du contenu théorique, sans plan d'action concret</li>
+          <li>Tu n'as pas l'intention d'appliquer ce que tu apprends</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE REIGN METHOD COMPLÈTE ============ -->
+<section class="band" id="methode">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div>
+        <p class="eyebrow">The Reign Method complète</p>
+        <h2>5 modules. <em>Un système entier.</em></h2>
+      </div>
+      <p class="lead">Chaque module s'appuie sur le précédent. À la fin, tu n'as pas appris des choses isolées : tu as construit un écosystème cohérent, à ton rythme. C'est la suite naturelle de la mini-formation.</p>
+    </div>
+
+    <div class="method-grid">
+      <ol class="modules" data-reveal>
+        <li><span class="n">01</span><div><p class="lvl">Module 1 · Fondation</p><h3>The REIGN Mindset</h3><p>Reprogrammer ton rapport à l'argent, au succès et à l'ambition. Avant de construire quoi que ce soit, ce module change la façon dont tu penses, et donc la façon dont tu décides.</p></div></li>
+        <li><span class="n">02</span><div><p class="lvl">Module 2 · Business</p><h3>Construire un business qui dure</h3><p>De l'idée à une structure solide : positionnement unique, offre claire, et comment aller chercher tes premiers clients. Les fondations qu'on saute trop souvent.</p></div></li>
+        <li><span class="n">03</span><div><p class="lvl">Module 3 · Digital &amp; visibilité</p><h3>L'autorité en ligne</h3><p>Utiliser Instagram pour attirer les bonnes personnes sans sacrifier ta crédibilité. La pyramide de contenu pour construire ta légitimité, publication après publication.</p></div></li>
+        <li><span class="n">04</span><div><p class="lvl">Module 4 · Investissement</p><h3>Comprendre Dubaï &amp; l'immobilier</h3><p>La vérité sur le marché : ni le rêve vendu par les influenceurs, ni la peur propagée par les sceptiques. Les faits, les quartiers, les stratégies.</p></div></li>
+        <li><span class="n">05</span><div><p class="lvl">Module 5 · Vision long terme</p><h3>Construire ton écosystème</h3><p>Le module final. Connecter business digital, immobilier et mindset en un seul système cohérent, avec ton plan sur 36 mois.</p></div></li>
+      </ol>
+
+      <aside class="full" data-reveal data-reveal-d="1" aria-labelledby="offre-complete">
+        <p class="kicker">La méthode complète</p>
+        <h3 id="offre-complete">The Reign Method</h3>
+        <p class="price"><b data-prix="complete">197&nbsp;€</b><span>Paiement unique<br>Accès à vie</span></p>
+        <ul class="checks">
+          <li>Les 5 modules vidéo complets</li>
+          <li>Les supports de chaque module</li>
+          <li>Les outils IA : cahier d'exercices, prompts, plan d'action</li>
+          <li>Template de contenu 30 jours</li>
+          <li>Guide PDF « Investir à Dubaï »</li>
+          <!-- À CONFIRMER : affiché seulement si BONUS_COMMUNAUTE = true -->
+          <li data-bonus="COMMUNAUTE" hidden>Communauté privée des membres</li>
+          <!-- À CONFIRMER : affiché seulement si BONUS_LIVE_MENSUEL = true -->
+          <li data-bonus="LIVE_MENSUEL" hidden>Live collectif mensuel avec Imène</li>
+          <li>Accès à vie, mises à jour comprises</li>
+        </ul>
+        <a class="btn btn-gold" data-paiement="complete" href="#liste-attente"><span>J'accède à la méthode · <span data-prix="complete">197&nbsp;€</span></span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-line" data-paiement="complete-4x" href="#liste-attente"><span>Payer en 4 fois · 4&nbsp;×&nbsp;<span data-prix="complete-4x">49,25&nbsp;€</span></span></a>
+        <p class="fine">Les résultats dépendent de ton implication. Aucune garantie de revenus.</p>
+      </aside>
+    </div>
+
+    <div class="bonus-head" data-reveal>
+      <p class="eyebrow">Inclus avec la méthode complète</p>
+    </div>
+    <div class="bonus" data-reveal>
+      <article><span class="n">Bonus</span><h3>Template contenu 30 jours</h3><p>Un plan de contenu Instagram et TikTok prêt à l'emploi : 30 idées de publications stratégiques.</p></article>
+      <article><span class="n">Bonus</span><h3>Guide « Investir à Dubaï »</h3><p>Le PDF qui t'explique ce qu'on ne te dit pas sur l'investissement immobilier à Dubaï.</p></article>
+      <!-- À CONFIRMER : « Communauté privée » (BONUS_COMMUNAUTE dans la configuration en haut du fichier) -->
+      <article data-bonus="COMMUNAUTE" hidden><span class="n">Bonus</span><h3>Communauté privée</h3><p>L'accès à la communauté des membres : échanges, questions, partage de parcours.</p></article>
+      <!-- À CONFIRMER : « Live mensuel collectif » (BONUS_LIVE_MENSUEL dans la configuration en haut du fichier) -->
+      <article data-bonus="LIVE_MENSUEL" hidden><span class="n">Bonus</span><h3>Live mensuel collectif</h3><p>Un appel collectif chaque mois avec Imène : questions, stratégie, actualité du marché.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ET APRÈS ? (passerelles reign-invest.com) ============ -->
+<section class="band dark next" id="et-apres">
+  <img src="/img/dubai-burj.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div>
+        <p class="eyebrow">Et après ?</p>
+        <h2>Ton business aujourd'hui. <em>Dubaï, peut-être demain.</em></h2>
+      </div>
+      <p class="lead">The Reign Method te donne la méthode. Et si tu veux créer ta société à Dubaï, que tu y vives ou non, ou investir dans l'immobilier, je t'accompagne avec M&amp;B by Reign.</p>
+    </div>
+    <div class="bridges">
+      <a class="bridge" href="https://www.reign-invest.com" target="_blank" rel="noopener" data-reveal>
+        <span class="k">Société</span>
+        <h3>Tu veux créer ta société à Dubaï ?</h3>
+        <p>Freezone, licence, visa de résident, compte bancaire : je t'accompagne en français, que tu y vives ou non.</p>
+        <span class="go">Découvrir reign-invest.com <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="bridge" href="https://www.reign-invest.com/immobilier" target="_blank" rel="noopener" data-reveal data-reveal-d="1">
+        <span class="k">Immobilier</span>
+        <h3>Investir à Dubaï</h3>
+        <p>Comprendre le marché, choisir ton quartier et investir avec l'agence partenaire DRN Real Estate.</p>
+        <span class="go">Voir l'immobilier à Dubaï <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band paper" id="faq">
+  <div class="wrap faq-grid">
+    <div class="sticky" data-reveal>
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2>Tu te poses <em>des questions ?</em></h2>
+      <p class="lead">Et si ta question n'est pas là, écris-moi directement sur <a class="link-gold on-light" href="https://wa.me/33625224790?text=Bonjour%20Im%C3%A8ne%2C%20j%27ai%20une%20question%20sur%20The%20Reign%20Method" target="_blank" rel="noopener">WhatsApp</a>.</p>
+    </div>
+    <div class="faq" data-reveal data-reveal-d="1">
+      <details><summary>Quelle différence entre la mini-formation et la méthode complète ?</summary><p>La mini-formation « Lance ton business avec l'IA » est la porte d'entrée : l'essentiel des modules, un cahier d'exercices, un pack de prompts IA et un plan d'action sur 7 jours. The Reign Method complète va plus loin : les 5 modules en entier, leurs supports et les bonus, avec un accès à vie.</p></details>
+      <details><summary>Combien ça coûte ?</summary><p>La mini-formation coûte <span data-prix="mini-normal">37&nbsp;€</span><span data-si-prevente> (<span data-prix="mini">27&nbsp;€</span> pendant la prévente, réservée à la liste d'attente)</span>. The Reign Method complète coûte <span data-prix="complete">197&nbsp;€</span>, en une fois ou en 4 fois.</p></details>
+      <details><summary>Est-ce que je dois avoir déjà un business pour suivre la formation ?</summary><p>Non. La formation est conçue pour les deux profils : celles qui démarrent de zéro et celles qui ont déjà une activité mais veulent la structurer et la développer. Le module 2 part des fondations : tu construis ou tu reconstruis, selon où tu en es.</p></details>
+      <details><summary>Est-ce que je dois vivre à Dubaï ?</summary><p>Non. Tout se suit en ligne, d'où tu veux. Le module 4 est pensé pour celles qui veulent comprendre le marché de Dubaï à distance : comment investir depuis l'étranger, les étapes clés et les précautions à prendre, avant de décider quoi que ce soit.</p></details>
+      <details><summary>Combien de temps faut-il pour suivre la formation ?</summary><p>La mini-formation se suit sur 7 jours, une action par jour. Les 5 modules de la méthode complète représentent environ 60 à 70 minutes de vidéo, avec un plan d'action à chaque module. Tu avances à ton rythme.</p></details>
+      <details><summary>Est-ce que la formation garantit des résultats ?</summary><p>Non. The Reign Method te donne une méthode, des outils et un plan d'action. Ce que tu en fais dépend de ton projet, de ton temps et de ton implication. Aucune garantie de revenus n'est donnée.</p></details>
+      <details><summary>J'ai peu de budget, est-ce le bon moment ?</summary><p>C'est une question légitime. C'est justement pour ça que la mini-formation existe : un petit prix pour poser les bases et voir si la méthode te correspond, avant de passer, si tu le souhaites, à la méthode complète. N'investis jamais un argent dont tu as besoin pour vivre.</p></details>
+      <details><summary>Est-ce que la formation est uniquement pour les femmes ?</summary><p>The Reign Method s'adresse principalement aux femmes entrepreneures francophones : c'est le cœur du message. Cela dit, les stratégies et méthodes enseignées sont universelles. Si tu te reconnais dans le contenu et les valeurs, la formation est pour toi.</p></details>
+      <details><summary>Est-ce que j'ai accès à Imène directement ?</summary><p>Tu peux m'écrire sur Instagram ou sur WhatsApp pour toute question sur la formation. Et si ton projet t'amène à créer ta société ou à investir à Dubaï, je t'accompagne personnellement avec M&amp;B by Reign.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LISTE D'ATTENTE (Brevo via /api/lead) ============ -->
+<section class="band dark" id="liste-attente">
+  <div class="wrap devis-wrap">
+    <div data-reveal>
+      <p class="eyebrow">Liste d'attente</p>
+      <h2>Sois la première <em>prévenue.</em></h2>
+      <p class="lead">Laisse ton prénom et ton e-mail : je te préviens dès l'ouverture de la mini-formation<span data-si-prevente>, avec le prix de prévente réservé à la liste</span>.</p>
+      <ul class="assure">
+        <li data-si-prevente><b data-prix="mini">27&nbsp;€</b><span>au lieu de <span data-prix="mini-normal">37&nbsp;€</span>, pendant la prévente</span></li>
+        <li><b>1<sup>re</sup></b>informée à l'ouverture des inscriptions</li>
+        <li><b>0</b>spam : tu te désinscris en un clic</li>
+      </ul>
+    </div>
+    <div class="devis liste" data-reveal data-reveal-d="1">
+      <form id="form-liste" novalidate>
+        <p class="eyebrow">The Reign Method</p>
+        <p class="dv-q" tabindex="-1">Je rejoins la liste d'attente</p>
+        <div class="dv-grid">
+          <label class="dv-field"><span>Prénom</span><input name="prenom" autocomplete="given-name" required maxlength="80"></label>
+          <label class="dv-field"><span>E-mail</span><input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></label>
+          <label class="dv-field dv-full"><span>WhatsApp <i>(facultatif)</i></span><input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+33 6 12 34 56 78" maxlength="40"></label>
+        </div>
+        <label class="dv-hp" aria-hidden="true">Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label>
+        <label class="dv-consent"><input type="checkbox" name="consentement" required><span>J'accepte de recevoir les e-mails d'Imène Reign au sujet de The Reign Method (ouverture, prévente, conseils). Je peux me désinscrire à tout moment. <a href="/mentions-legales" target="_blank">Mentions légales et confidentialité</a>.</span></label>
+        <p class="dv-err" role="alert" aria-live="polite"></p>
+        <button class="btn btn-plum dv-next" type="submit">Je rejoins la liste d'attente <span class="arr" aria-hidden="true">→</span></button>
+      </form>
+      <div class="merci" hidden tabindex="-1">
+        <p class="eyebrow">C'est noté</p>
+        <p class="dv-q">Merci <span data-prenom></span>, tu es sur la liste.</p>
+        <p class="dv-test" hidden>Mode test : aucune clé Brevo n'est configurée, rien n'a été envoyé.</p>
+        <p class="dv-thanks">Je te préviens par e-mail dès l'ouverture de la mini-formation. En attendant, on se retrouve sur Instagram.</p>
+        <a class="btn btn-plum" href="https://www.instagram.com/imene.reign/" target="_blank" rel="noopener">Suivre @imene.reign <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="sign">Construis ton règne, <em>étape par étape.</em></p>
+    <nav class="f-contact" aria-label="Contact">
+      <a class="fc" href="https://wa.me/33625224790?text=Bonjour%20Im%C3%A8ne%2C%20je%20viens%20de%20the-reign-method.com" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.450 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="t"><b>WhatsApp</b><small>+33 6 25 22 47 90</small></span><span class="go" aria-hidden="true">→</span></a>
+      <a class="fc" href="https://www.instagram.com/imene.reign/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></span><span class="t"><b>Instagram</b><small>@imene.reign</small></span><span class="go" aria-hidden="true">→</span></a>
+      <a class="fc" href="mailto:imene@mbbyreign.com"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span><span class="t"><b>E-mail</b><small>imene@mbbyreign.com</small></span><span class="go" aria-hidden="true">→</span></a>
+    </nav>
+    <div class="foot">
+      <div class="f-brand"><img src="/img/logo-blanc.png" alt="M&amp;B by Reign"><p><b>M&amp;B by Reign FZCO</b><br>Dubaï, Émirats arabes unis.</p></div>
+      <nav class="flinks" aria-label="Formation"><h4>La formation</h4><a href="#mini-formation">La mini-formation</a><a href="#methode">The Reign Method complète</a><a href="#liste-attente">Liste d'attente</a><a href="/mentions-legales">Mentions légales</a></nav>
+      <nav class="flinks" aria-label="M&amp;B by Reign"><h4>Dubaï avec Imène</h4><a href="https://www.reign-invest.com" target="_blank" rel="noopener">Ma société à Dubaï</a><a href="https://www.reign-invest.com/immobilier" target="_blank" rel="noopener">Investir à Dubaï</a><p class="f-note">Accompagnement en français,<br>sur place à Dubaï.</p></nav>
+    </div>
+    <div class="legal">
+      <p><b>Les résultats dépendent de ton implication. Aucune garantie de revenus.</b></p>
+      <p>© 2026 Media &amp; Brokerage by Reign FZCO. Informations non contractuelles, non constitutives d'un conseil juridique, fiscal ou financier.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/33625224790?text=Bonjour%20Im%C3%A8ne%2C%20je%20viens%20de%20the-reign-method.com" target="_blank" rel="noopener" aria-label="Écrire à Imène sur WhatsApp" title="Écrire à Imène sur WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#C9A96E" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+
+<div class="mob-cta"><a class="btn btn-gold" href="#mini-formation"><span>La mini-formation · <span data-prix="mini">27&nbsp;€</span></span></a></div>
+
+<script src="/commun/reign.js" defer></script>
+<script src="/commun/methode.js" defer></script>
+</body>
+</html>
