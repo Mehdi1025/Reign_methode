@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s | The Reign Method",
   },
   description:
-    "The Reign Method d'Imène Reign : mindset, business et Dubaï. La mini-formation « Lance ton business avec l'IA » et la méthode complète en 5 modules.",
+    "The Reign Method d'Imène Reign : business, IA et Dubaï. La mini-formation « Lance ton business avec l'IA » et la méthode complète en 5 modules.",
   keywords: [
     "Imène Reign",
     "The Reign Method",
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Imène Reign — The Reign Method",
     title:
-      "The Reign Method | Formation Imène Reign — Mindset, Business & Immobilier Dubaï",
+      "The Reign Method | Imène Reign — Business, IA & Dubaï",
     description:
-      "Mindset, business et Dubaï. Commence par la mini-formation : cahier d'exercices, prompts IA et plan d'action 7 jours.",
+      "Business, IA et Dubaï. Commence par la mini-formation : cahier d'exercices, prompts IA et plan d'action 7 jours.",
     images: [
       {
         url: "/img/imene-portrait-fond-noir.jpg",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "The Reign Method | Formation Imène Reign",
     description:
-      "Mindset, business et Dubaï. Commence par la mini-formation : cahier d'exercices, prompts IA et plan d'action 7 jours.",
+      "Business, IA et Dubaï. Commence par la mini-formation : cahier d'exercices, prompts IA et plan d'action 7 jours.",
     images: ["/img/imene-portrait-fond-noir.jpg"],
   },
   icons: {
